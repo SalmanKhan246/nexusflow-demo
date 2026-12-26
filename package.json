@@ -1,9 +1,9 @@
 {
-  "name": "aiconnect-example-web-components",
-  "version": "0.1.0",
+  "name": "nexusflow-demo",
+  "version": "1.0.0",
   "private": true,
   "license": "Apache-2.0",
-  "description": "A plain HTML page with an AI Connect chat that answers from a bookshop's MCP server, ready for StackBlitz.",
+  "description": "An AI-powered SaaS support assistant built with TensorPass AI Connect and an MCP-powered product knowledge base.",
   "type": "module",
   "scripts": {
     "start": "node server.mjs"
