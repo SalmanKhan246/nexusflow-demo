@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>NexusFlow | AI-Powered SaaS Support</title>
+
+    <link rel="mcp" href="/mcp/server-card" />
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1/dist/aiconnect-elements.js"
+      defer
+    ></script>
+
+    <style>
+      :root {
+        --background: #0b1020;
+        --surface: #141d32;
+        --surface-light: #1b2942;
+        --primary: #7c8cff;
+        --accent: #43d9c5;
+        --text: #f4f6ff;
+        --muted: #a8b3ca;
+        --border: #293650;
+      }
+
+      * {
+        box-sizing: border-box;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background: var(--background);
+        color: var(--text);
+        font-family: Inter, system-ui, sans-serif;
+        line-height: 1.6;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .container {
+        width: min(1120px, 90%);
+        margin: 0 auto;
+      }
+
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: rgba(11, 16, 32, 0.94);
+        border-bottom: 1px solid var(--border);
+        backdrop-filter: blur(12px);
+      }
+
+      nav {
+        min-height: 76px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+
+      .logo {
+        font-size: 23px;
+        font-weight: 800;
+        letter-spacing: -1px;
+      }
+
+      .logo span {
+        color: var(--accent);
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 25px;
+        flex-wrap: wrap;
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      .nav-links a:hover {
+        color: var(--accent);
+      }
+
+      .hero {
+        padding: 100px 0 90px;
+        text-align: center;
+        background: radial-gradient(
+          ellipse at 50% 0%,
+          #28386b 0%,
+          transparent 65%
+        );
+      }
+
+      .eyebrow {
+        display: inline-block;
+        color: var(--accent);
+        border: 1px solid #326c70;
+        background: #102d38;
+        padding: 7px 15px;
+        border-radius: 30px;
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 22px;
+      }
+
+      h1 {
+        max-width: 850px;
+        margin: 0 auto 20px;
+        font-size: clamp(38px, 6vw, 68px);
+        line-height: 1.08;
+        letter-spacing: -2.5px;
+      }
+
+      h1 span {
+        color: var(--primary);
+      }
+
+      .hero p {
+        max-width: 690px;
+        margin: 0 auto 30px;
+        color: var(--muted);
+        font-size: 18px;
+      }
+
+      .button {
+        display: inline-block;
+        background: var(--primary);
+        color: white;
+        padding: 13px 24px;
+        border-radius: 9px;
+        font-weight: 700;
+      }
+
+      .button:hover {
+        background: #6577ef;
+      }
+
+      section {
+        padding: 75px 0;
+        scroll-margin-top: 85px;
+      }
+
+      .section-heading {
+        text-align: center;
+        margin-bottom: 42px;
+      }
+
+      .section-heading h2 {
+        font-size: clamp(28px, 4vw, 40px);
+        margin: 0 0 12px;
+        letter-spacing: -1px;
+      }
+
+      .section-heading p {
+        color: var(--muted);
+        max-width: 650px;
+        margin: 0 auto;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        padding: 27px;
+        border-radius: 15px;
+      }
+
+      .card h3 {
+        margin: 10px 0;
+        font-size: 19px;
+      }
+
+      .card p {
+        color: var(--muted);
+        font-size: 15px;
+        margin: 0;
+      }
+
+      .card-icon {
+        font-size: 27px;
+      }
+
+      .pricing-card {
+        text-align: center;
+      }
+
+      .price {
+        font-size: 37px;
+        font-weight: 800;
+        margin: 16px 0;
+      }
+
+      .price span {
+        font-size: 14px;
+        font-weight: 400;
+        color: var(--muted);
+      }
+
+      .pricing-note {
+        text-align: center;
+        color: var(--muted);
+        font-size: 13px;
+        margin-top: 24px;
+      }
+
+      .knowledge {
+        background: #10182a;
+      }
+
+      .knowledge-list {
+        max-width: 760px;
+        margin: 0 auto;
+        display: grid;
+        gap: 14px;
+      }
+
+      .knowledge-item {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        padding: 20px 23px;
+        border-radius: 12px;
+      }
+
+      .knowledge-item h3 {
+        margin: 0 0 5px;
+      }
+
+      .knowledge-item p {
+        color: var(--muted);
+        margin: 0;
+        font-size: 15px;
+      }
+
+      .assistant-section {
+        background: radial-gradient(
+          ellipse at 50% 100%,
+          #25345f 0%,
+          transparent 65%
+        );
+      }
+
+      .assistant-intro {
+        text-align: center;
+        margin-bottom: 30px;
+      }
+
+      .assistant-intro p {
+        color: var(--muted);
+      }
+
+      .chat-frame {
+        max-width: 850px;
+        margin: 0 auto;
+        padding: 12px;
+        border: 1px solid var(--border);
+        border-radius: 17px;
+        background: var(--surface);
+      }
+
+      aiconnect-chat {
+        display: block;
+        --aic-inline-height: 620px;
+      }
+
+      .frame-notice {
+        display: none;
+        background: #263653;
+        color: #e8edff;
+        padding: 13px 17px;
+        border-radius: 10px;
+        margin-bottom: 15px;
+        font-size: 14px;
+      }
+
+      .frame-notice.visible {
+        display: block;
+      }
+
+      footer {
+        border-top: 1px solid var(--border);
+        padding: 30px 0;
+        color: var(--muted);
+        font-size: 13px;
+        text-align: center;
+      }
+
+      @media (max-width: 760px) {
+        nav {
+          padding: 15px 0;
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        .nav-links {
+          gap: 13px;
+          font-size: 13px;
+        }
+
+        .hero {
+          padding: 75px 0;
+        }
+
+        .grid {
+          grid-template-columns: 1fr;
+        }
+
+        section {
+          padding: 55px 0;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <nav class="container">
+        <a class="logo" href="#home">Nexus<span>Flow</span></a>
+
+        <div class="nav-links">
+          <a href="#home">Home</a>
+          <a href="#features">Features</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#knowledge">Knowledge Base</a>
+          <a href="#assistant">AI Assistant</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <!-- HOME -->
+      <section class="hero" id="home">
+        <div class="container">
+          <div class="eyebrow">AI-Powered SaaS Customer Support</div>
+
+          <h1>
+            Smarter Support.<br />
+            <span>Better Customer Experiences.</span>
+          </h1>
+
+          <p>
+            Meet NexusFlow, a demonstration of how AI-powered support can help
+            SaaS businesses answer questions, explain products, guide customers
+            and make information easier to access.
+          </p>
+
+          <a class="button" href="#assistant"> Explore the AI Assistant </a>
+        </div>
+      </section>
+
+      <!-- FEATURES -->
+      <section id="features">
+        <div class="container">
+          <div class="section-heading">
+            <h2>Everything Your Customers Need</h2>
+            <p>Explore the support capabilities demonstrated by NexusFlow.</p>
+          </div>
+
+          <div class="grid">
+            <article class="card">
+              <div class="card-icon">🤖</div>
+              <h3>AI Support Assistant</h3>
+              <p>
+                An interactive AI assistant that helps visitors find answers to
+                common product and customer support questions.
+              </p>
+            </article>
+
+            <article class="card">
+              <div class="card-icon">📚</div>
+              <h3>Knowledge Base</h3>
+              <p>
+                Product information, frequently asked questions and
+                troubleshooting guidance organised in one place.
+              </p>
+            </article>
+
+            <article class="card">
+              <div class="card-icon">💳</div>
+              <h3>Subscription Guidance</h3>
+              <p>
+                Explore sample subscription plans and get answers to common
+                pricing and billing questions.
+              </p>
+            </article>
+
+            <article class="card">
+              <div class="card-icon">🔎</div>
+              <h3>Information Retrieval</h3>
+              <p>
+                The assistant can search the website's knowledge base to
+                retrieve relevant product information.
+              </p>
+            </article>
+
+            <article class="card">
+              <div class="card-icon">🛠️</div>
+              <h3>Troubleshooting Help</h3>
+              <p>
+                Find general guidance for common questions and issues
+                encountered while exploring the platform.
+              </p>
+            </article>
+
+            <article class="card">
+              <div class="card-icon">🔗</div>
+              <h3>TensorPass AI Connect</h3>
+              <p>
+                Demonstrates how a website can make its own tools and
+                information available to an AI assistant through MCP.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRICING -->
+      <section id="pricing">
+        <div class="container">
+          <div class="section-heading">
+            <h2>Simple, Illustrative Pricing</h2>
+            <p>Explore example subscription tiers for the NexusFlow concept.</p>
+          </div>
+
+          <div class="grid">
+            <article class="card pricing-card">
+              <h3>Starter</h3>
+              <div class="price">$15 <span>/ month</span></div>
+              <p>Explore the basic demonstration experience.</p>
+            </article>
+
+            <article class="card pricing-card">
+              <h3>Growth</h3>
+              <div class="price">$35 <span>/ month</span></div>
+              <p>An illustrative plan for growing SaaS businesses.</p>
+            </article>
+
+            <article class="card pricing-card">
+              <h3>Scale</h3>
+              <div class="price">$75 <span>/ month</span></div>
+              <p>An illustrative plan for larger support needs.</p>
+            </article>
+          </div>
+
+          <p class="pricing-note">
+            Demonstration only: these prices are illustrative placeholders, not
+            real commercial offers or active subscriptions.
+          </p>
+        </div>
+      </section>
+
+      <!-- KNOWLEDGE BASE -->
+      <section class="knowledge" id="knowledge">
+        <div class="container">
+          <div class="section-heading">
+            <h2>Knowledge Base</h2>
+            <p>
+              Explore some of the information available to the NexusFlow AI
+              Support Assistant.
+            </p>
+          </div>
+
+          <div class="knowledge-list">
+            <article class="knowledge-item">
+              <h3>Getting Started</h3>
+              <p>
+                Learn what NexusFlow is and how to explore this demonstration.
+              </p>
+            </article>
+
+            <article class="knowledge-item">
+              <h3>Product Features</h3>
+              <p>
+                Discover the AI assistant, searchable information and product
+                guidance capabilities.
+              </p>
+            </article>
+
+            <article class="knowledge-item">
+              <h3>Pricing and Billing</h3>
+              <p>
+                Understand the sample subscription plans and demonstration
+                billing limitations.
+              </p>
+            </article>
+
+            <article class="knowledge-item">
+              <h3>Security and Privacy</h3>
+              <p>
+                Learn about the prototype's intended use and important
+                information-handling precautions.
+              </p>
+            </article>
+
+            <article class="knowledge-item">
+              <h3>Troubleshooting and FAQs</h3>
+              <p>
+                Find general answers to common questions about the
+                demonstration.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- AI SUPPORT ASSISTANT -->
+      <section class="assistant-section" id="assistant">
+        <div class="container">
+          <div class="assistant-intro">
+            <div class="eyebrow">Powered by TensorPass AI Connect</div>
+
+            <h2>Meet Your AI Support Assistant</h2>
+
+            <p>
+              Ask questions about NexusFlow, its features, sample pricing,
+              subscriptions or troubleshooting guidance.
+            </p>
+          </div>
+
+          <div class="chat-frame">
+            <div class="frame-notice" id="frame-notice">
+              AI Wallet works on top-level pages. Open this preview in its own
+              browser tab to use your wallet, or use the available sign-in
+              option in the chat.
+            </div>
+
+            <aiconnect-chat
+              variant="inline"
+              mcp="https://xoripaxbwlgithub-zjy1--7107--9d3f0376.local-credentialless.webcontainer.io/api/mcp"
+              heading="NexusFlow AI Support"
+              credit
+              system="You are the NexusFlow AI Support Assistant. You help visitors understand the NexusFlow demonstration, its features, sample pricing, subscription information, knowledge base and troubleshooting guidance. Search this website's NexusFlow knowledge base using the search_nexusflow_knowledge tool before answering questions about product information. Never invent product features, prices or policies. Clearly explain that NexusFlow is a demonstration prototype, that its prices are illustrative, and that it does not process real payments or manage actual customer accounts. Answer clearly, professionally and in the visitor's language."
+              suggestions='["What is NexusFlow?","What features does NexusFlow offer?","Explain the subscription plans.","Can I make payments through NexusFlow?","How does the AI Support Assistant work?"]'
+              tool-labels='{"search_nexusflow_knowledge":"Searching the NexusFlow knowledge base"}'
+            >
+            </aiconnect-chat>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        NexusFlow — AI-Powered SaaS Support Assistant
+        <br />
+        An independent demonstration project showcasing TensorPass AI Connect.
+        <br />
+        © 2026 NexusFlow. Demonstration prototype.
+      </div>
+    </footer>
+
+    <script>
+      // AI Wallet requires a top-level browser page rather than an embedded preview.
+      if (window.top !== window) {
+        document.getElementById('frame-notice').classList.add('visible');
+      }
+    </script>
+  </body>
+</html>
