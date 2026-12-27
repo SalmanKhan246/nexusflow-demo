@@ -12,7 +12,7 @@ import { BOOK_TOOLS, SEARCH_BOOKS, searchBooks } from './catalog.mjs';
 import { prepareMcp } from './cors.mjs';
 import { serveDiscovery } from './discovery.mjs';
 
-const PORT = 7107;
+const PORT = Number(process.env.PORT) || 7107;
 
 // The sites allowed to call this server from another origin.
 // Leave empty when the website and MCP server share one origin.
