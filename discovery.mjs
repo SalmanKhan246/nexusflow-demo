@@ -45,24 +45,23 @@ export function requestOrigin(request, fallbackPort = 7107) {
   }
   return `http://localhost:${fallbackPort}`;
 }
-
 export function serverCard(origin) {
   return {
     $schema: SERVER_CARD_SCHEMA,
-    name: 'bookshop',
-    title: 'Bookshop',
-    version: '0.1.0',
-    description: "Search the bookshop's catalog by mood and page length.",
+    name: 'nexusflow',
+    title: 'NexusFlow',
+    version: '1.0.0',
+    description:
+      'An AI-powered SaaS customer support assistant with a searchable product knowledge base.',
     remotes: [{ type: 'streamable-http', url: new URL(MCP_PATH, origin).href }],
   };
 }
-
 export function aiCatalog() {
   return {
     specVersion: '1.0',
     entries: [
       {
-        identifier: 'urn:air:bookshop:mcp:catalog',
+        identifier: 'urn:air:nexusflow:mcp:catalog',
         type: SERVER_CARD_TYPE,
         url: SERVER_CARD_PATH,
       },
